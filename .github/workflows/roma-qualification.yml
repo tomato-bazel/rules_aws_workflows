@@ -17,7 +17,7 @@ jobs:
     name: Roma on Boston
     if: ${{ github.ref == 'refs/heads/ci/roma-qualification' && !github.event.deleted }}
     runs-on: boston-linux-x64-roma-ci
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -69,7 +69,7 @@ jobs:
             https://registry.tbzl.dev
             https://bcr.bazel.build
           build-args: |
-            --jobs=2
+            --jobs=4
             //...
           test-args: //...
       - name: Capture roma qualification evidence
