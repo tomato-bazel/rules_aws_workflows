@@ -97,5 +97,5 @@ bazel_dep(name = "meridian", version = "0.2.1")
 # discoverable from this repo's MODULE graph.
 bazel_dep(name = "rules_cloudformation", version = "0.10.1")
 
-# Dev-only.
-bazel_dep(name = "stardoc", version = "0.7.2", dev_dependency = True)
+# Dev-only: generates README.md and docs/.
+bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)

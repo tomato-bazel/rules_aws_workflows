@@ -10,3 +10,8 @@ common --experimental_isolated_extension_usages
 # Preserve those sections with Zig's Linux linker when building host tools.
 common --enable_platform_specific_config
 build:linux --host_linkopt=-Wl,--no-gc-sections
+
+# Docs need protoc. Take the released binary instead of compiling it for minutes.
+build --@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc=true
+
+test --test_output=errors
