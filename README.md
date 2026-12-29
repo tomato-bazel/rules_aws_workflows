@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_aws_workflows
 
 Hermetic Rust binaries and Bazel rules for interactive AWS workflows.
@@ -18,21 +19,26 @@ It ships:
 
 ## Install
 
-`.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
 common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
-
-# rules_aws_workflows and meridian each declare an isolated crate universe.
-common --experimental_isolated_extension_usages
 ```
 
-`MODULE.bazel`:
+Then in `MODULE.bazel`:
 
 ```starlark
 bazel_dep(name = "rules_aws_workflows", version = "0.2.2")
+
 bazel_dep(name = "rules_cloudformation", version = "0.10.1")
+```
+
+`.bazelrc` also needs:
+
+```
+# rules_aws_workflows and meridian each declare an isolated crate universe.
+common --experimental_isolated_extension_usages
 ```
 
 ## Usage
